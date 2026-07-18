@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Room — MainBloom</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animation.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="page-enter">
+<div class="app-shell">
+  <aside class="sidebar glass">
+    <a href="index.html" class="logo" style="margin-bottom:20px;padding-left:8px;"><span class="logo-icon"><i class="ri-drop-fill"></i></span><span>MainBloom</span></a>
+    <a href="dashboard.html" class="sidebar-link"><i class="ri-home-5-fill"></i><span>Dashboard</span></a>
+    <a href="room.html" class="sidebar-link active"><i class="ri-group-2-fill"></i><span>Focus Room</span></a>
+    <a href="leaderboard.html" class="sidebar-link"><i class="ri-trophy-fill"></i><span>Leaderboard</span></a>
+    <a href="analytics.html" class="sidebar-link"><i class="ri-bar-chart-2-fill"></i><span>Analytics</span></a>
+    <a href="intervention.html" class="sidebar-link"><i class="ri-shield-star-fill"></i><span>Intervensi</span></a>
+    <a href="profile.html" class="sidebar-link"><i class="ri-user-3-fill"></i><span>Profile</span></a>
+    <div class="sidebar-mini-card card" style="background:var(--lavender);">
+      <div class="flex items-center gap-12"><span class="avatar" id="sideAvatar" style="width:40px;height:40px;font-size:.8rem;">ND</span><div><strong id="sideName" style="font-size:.85rem;">Nadhiya</strong><p class="text-soft" style="font-size:.72rem;">Level <span id="sideLevel">12</span></p></div></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="topbar">
+      <div><h2>Focus Room</h2><p class="text-soft">Fokus lebih kuat saat dilakukan bersama.</p></div>
+      <button class="btn btn-primary btn-sm" id="createRoomBtn"><i class="ri-add-line"></i> Buat Room</button>
+    </div>
+
+    <div class="room-shell">
+      <div class="card" style="padding:14px;">
+        <div class="flex justify-between items-center" style="padding:8px;">
+          <strong style="font-size:.9rem;">Room Aktif</strong>
+          <span class="badge badge-mint">10 room</span>
+        </div>
+        <div id="roomList" style="display:flex;flex-direction:column;gap:6px;max-height:500px;overflow-y:auto;"></div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="flex justify-between items-center" style="padding:16px 18px;border-bottom:1px solid var(--grey-100);">
+          <div>
+            <strong id="roomTitle">Project Akhir Semester</strong>
+            <p class="text-soft" style="font-size:.78rem;"><span id="roomSubtitle">🤖 Oasis • Aktif</span> · <span id="roomTimer">25:00</span></p>
+          </div>
+          <div class="flex gap-8">
+            <button class="btn btn-ghost btn-sm" id="timerToggle"><i class="ri-play-fill"></i></button>
+            <button class="btn btn-ghost btn-sm"><i class="ri-user-add-line"></i></button>
+          </div>
+        </div>
+        <div class="chat-window">
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ketik pesan...">
+            <button class="btn btn-primary btn-sm" id="sendBtn"><i class="ri-send-plane-2-fill"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <strong>Tantangan Room</strong>
+      <div class="two-col mt-16" style="grid-template-columns:repeat(3,1fr);">
+        <div class="card" style="background:var(--lavender);box-shadow:none;">
+          <i class="ri-timer-2-line" style="color:var(--purple-deep);font-size:1.4rem;"></i>
+          <p class="mt-8" style="font-weight:700;font-size:.9rem;">Fokus 4 Jam Bersama</p>
+          <div class="progress-track mt-8"><div class="progress-fill" style="width:70%;"></div></div>
+        </div>
+        <div class="card" style="background:var(--mint);box-shadow:none;">
+          <i class="ri-book-open-line" style="color:var(--mint-deep);font-size:1.4rem;"></i>
+          <p class="mt-8" style="font-weight:700;font-size:.9rem;">Baca 30 Menit / Hari</p>
+          <div class="progress-track mt-8"><div class="progress-fill" style="width:45%;background:var(--mint-deep);"></div></div>
+        </div>
+        <div class="card" style="background:var(--pink);box-shadow:none;">
+          <i class="ri-fire-line" style="color:#D6537A;font-size:1.4rem;"></i>
+          <p class="mt-8" style="font-weight:700;font-size:.9rem;">Streak 7 Hari Grup</p>
+          <div class="progress-track mt-8"><div class="progress-fill" style="width:100%;background:#FF6B81;"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="createRoomModal">
+  <div class="modal">
+    <div class="flex justify-between items-center"><h3>Buat Focus Room</h3><i class="ri-close-line" id="closeModal" style="cursor:pointer;"></i></div>
+    <div class="field mt-24"><i class="ri-edit-line field-icon"></i><input type="text" placeholder="Nama Room"></div>
+    <div class="field"><i class="ri-time-line field-icon"></i><input type="text" placeholder="Durasi (menit)"></div>
+    <button class="btn btn-primary btn-block" id="confirmCreateRoom">Buat Room</button>
+  </div>
+</div>
+
+<script src="js/seed.js"></script>
+<script src="js/app.js"></script>
+<script src="js/room.js"></script>
+</body>
+</html>

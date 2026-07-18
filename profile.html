@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — MainBloom</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animation.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="page-enter">
+<div class="app-shell">
+  <aside class="sidebar glass">
+    <a href="index.html" class="logo" style="margin-bottom:20px;padding-left:8px;"><span class="logo-icon"><i class="ri-drop-fill"></i></span><span>MainBloom</span></a>
+    <a href="dashboard.html" class="sidebar-link"><i class="ri-home-5-fill"></i><span>Dashboard</span></a>
+    <a href="room.html" class="sidebar-link"><i class="ri-group-2-fill"></i><span>Focus Room</span></a>
+    <a href="leaderboard.html" class="sidebar-link"><i class="ri-trophy-fill"></i><span>Leaderboard</span></a>
+    <a href="analytics.html" class="sidebar-link"><i class="ri-bar-chart-2-fill"></i><span>Analytics</span></a>
+    <a href="intervention.html" class="sidebar-link"><i class="ri-shield-star-fill"></i><span>Intervensi</span></a>
+    <a href="profile.html" class="sidebar-link active"><i class="ri-user-3-fill"></i><span>Profile</span></a>
+  </aside>
+
+  <main class="main-area">
+    <div class="topbar"><div><h2>Profile</h2><p class="text-soft">Kelola akun dan lihat pencapaianmu.</p></div></div>
+
+    <div class="card">
+      <div class="profile-header">
+        <div class="avatar" id="profAvatar" style="width:88px;height:88px;font-size:1.6rem;">ND</div>
+        <div>
+          <h3 id="profName">Nadhiya</h3>
+          <p class="text-soft" id="profMeta">Level 12 · Fokus Warrior · Bergabung Jan 2024</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="editProfileBtn" style="margin-left:auto;"><i class="ri-edit-2-line"></i> Edit Profil</button>
+      </div>
+    </div>
+
+    <div class="stat-grid mt-24">
+      <div class="card"><p class="text-soft" style="font-size:.8rem;">Total Fokus</p><h3 id="profFocus">120j 30m</h3></div>
+      <div class="card"><p class="text-soft" style="font-size:.8rem;">Streak Terpanjang</p><h3 id="profStreak">14 hari</h3></div>
+      <div class="card"><p class="text-soft" style="font-size:.8rem;">Badge Diraih</p><h3 id="profBadgeCount">23</h3></div>
+      <div class="card"><p class="text-soft" style="font-size:.8rem;">Ranking Global</p><h3 id="profRank">#2</h3></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="flex justify-between items-center"><strong>Badge Terbaru</strong><a href="#" style="font-size:.8rem;color:var(--purple-deep);font-weight:700;">Lihat Semua</a></div>
+        <div class="flex gap-16 mt-16" id="badgeRow"></div>
+      </div>
+      <div class="card">
+        <strong>Pengaturan</strong>
+        <div class="settings-row" id="rowHistory" style="cursor:pointer;"><span class="flex items-center gap-8"><i class="ri-history-line"></i> Riwayat Aktivitas</span><i class="ri-arrow-right-s-line"></i></div>
+        <div class="settings-row" id="rowNotif" style="cursor:pointer;"><span class="flex items-center gap-8"><i class="ri-notification-3-line"></i> Pengaturan Notifikasi</span><i class="ri-arrow-right-s-line"></i></div>
+        <div class="settings-row" id="rowTheme" style="cursor:pointer;"><span class="flex items-center gap-8"><i class="ri-palette-line"></i> <span id="rowThemeLabel">Tema — Pastel Purple</span></span><i class="ri-arrow-right-s-line"></i></div>
+        <div class="settings-row"><span class="flex items-center gap-8"><i class="ri-moon-clear-line"></i> Dark Mode</span>
+          <label style="position:relative;width:42px;height:24px;display:inline-block;">
+            <input type="checkbox" data-dark-toggle style="opacity:0;width:0;height:0;">
+            <span id="darkSwitch" style="position:absolute;inset:0;background:var(--grey-300);border-radius:20px;cursor:pointer;"></span>
+          </label>
+        </div>
+        <div class="settings-row" id="rowPrivacy" style="border-bottom:none;cursor:pointer;"><span class="flex items-center gap-8"><i class="ri-shield-check-line"></i> Privasi &amp; Keamanan</span><i class="ri-arrow-right-s-line"></i></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- EDIT PROFILE -->
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal">
+    <div class="flex justify-between items-center"><h3>Edit Profil</h3><i class="ri-close-line" data-close="editProfileModal" style="cursor:pointer;"></i></div>
+    <div class="flex items-center gap-16 mt-24">
+      <div class="avatar" id="editAvatarPreview" style="width:64px;height:64px;font-size:1.2rem;">ND</div>
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer;">Ganti Foto<input type="file" accept="image/*" id="editAvatarInput" style="display:none;"></label>
+    </div>
+    <div class="field mt-16"><i class="ri-user-line field-icon"></i><input type="text" id="editName" placeholder="Nama Lengkap"></div>
+    <div class="field"><i class="ri-at-line field-icon"></i><input type="text" id="editUsername" placeholder="Username"></div>
+    <div class="field"><i class="ri-mail-line field-icon"></i><input type="email" id="editEmail" placeholder="Email"></div>
+    <div class="flex gap-12 mt-24">
+      <button class="btn btn-ghost btn-block" data-close="editProfileModal">Batal</button>
+      <button class="btn btn-primary btn-block" id="saveProfileBtn">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- RIWAYAT AKTIVITAS -->
+<div class="modal-overlay" id="historyModal">
+  <div class="modal">
+    <div class="flex justify-between items-center"><h3>Riwayat Aktivitas</h3><i class="ri-close-line" data-close="historyModal" style="cursor:pointer;"></i></div>
+    <div id="historyList" class="mt-16" style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
+</div>
+
+<!-- PENGATURAN NOTIFIKASI -->
+<div class="modal-overlay" id="notifModal">
+  <div class="modal">
+    <div class="flex justify-between items-center"><h3>Pengaturan Notifikasi</h3><i class="ri-close-line" data-close="notifModal" style="cursor:pointer;"></i></div>
+    <div class="settings-row"><span>Pengingat Fokus</span><label style="position:relative;width:42px;height:24px;display:inline-block;"><input type="checkbox" class="notif-toggle" data-key="focus" style="opacity:0;width:0;height:0;"><span class="notif-switch" style="position:absolute;inset:0;background:var(--grey-300);border-radius:20px;cursor:pointer;"></span></label></div>
+    <div class="settings-row"><span>Pengingat Istirahat</span><label style="position:relative;width:42px;height:24px;display:inline-block;"><input type="checkbox" class="notif-toggle" data-key="rest" style="opacity:0;width:0;height:0;"><span class="notif-switch" style="position:absolute;inset:0;background:var(--grey-300);border-radius:20px;cursor:pointer;"></span></label></div>
+    <div class="settings-row" style="border-bottom:none;"><span>Daily Reminder</span><label style="position:relative;width:42px;height:24px;display:inline-block;"><input type="checkbox" class="notif-toggle" data-key="daily" style="opacity:0;width:0;height:0;"><span class="notif-switch" style="position:absolute;inset:0;background:var(--grey-300);border-radius:20px;cursor:pointer;"></span></label></div>
+  </div>
+</div>
+
+<!-- TEMA -->
+<div class="modal-overlay" id="themeModal">
+  <div class="modal">
+    <div class="flex justify-between items-center"><h3>Tema</h3><i class="ri-close-line" data-close="themeModal" style="cursor:pointer;"></i></div>
+    <p class="text-soft mt-8">Tema saat ini: <strong id="themeCurrentLabel">Pastel Purple</strong></p>
+    <div class="mt-16" style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-ghost theme-opt" data-theme="purple" style="justify-content:flex-start;gap:10px;"><span style="width:16px;height:16px;border-radius:50%;background:#B9A2FF;display:inline-block;"></span> Pastel Purple</button>
+      <button class="btn btn-ghost theme-opt" data-theme="blue" style="justify-content:flex-start;gap:10px;"><span style="width:16px;height:16px;border-radius:50%;background:#7FB3FF;display:inline-block;"></span> Pastel Blue</button>
+      <button class="btn btn-ghost theme-opt" data-theme="green" style="justify-content:flex-start;gap:10px;"><span style="width:16px;height:16px;border-radius:50%;background:#6FDBA8;display:inline-block;"></span> Pastel Green</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVASI & KEAMANAN -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal">
+    <div class="flex justify-between items-center"><h3>Privasi &amp; Keamanan</h3><i class="ri-close-line" data-close="privacyModal" style="cursor:pointer;"></i></div>
+    <div id="privacyHome" class="mt-16">
+      <div class="settings-row" id="rowChangePw" style="cursor:pointer;"><span>Ubah Password</span><i class="ri-arrow-right-s-line"></i></div>
+      <div class="settings-row" id="rowLogout" style="cursor:pointer;"><span style="color:#D6537A;">Logout</span><i class="ri-arrow-right-s-line"></i></div>
+      <div class="settings-row" id="rowWipe" style="border-bottom:none;cursor:pointer;"><span style="color:#D6537A;">Hapus Data Lokal</span><i class="ri-arrow-right-s-line"></i></div>
+    </div>
+    <div id="changePwForm" style="display:none;">
+      <div class="field mt-16"><i class="ri-lock-line field-icon"></i><input type="password" id="newPassword" placeholder="Password Baru"></div>
+      <div class="field"><i class="ri-lock-2-line field-icon"></i><input type="password" id="confirmPassword" placeholder="Konfirmasi Password Baru"></div>
+      <button class="btn btn-primary btn-block mt-16" id="savePasswordBtn">Simpan Password</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/seed.js"></script>
+<script src="js/app.js"></script>
+<script>
+  const profileUser = DCSession.get();
+  if (profileUser) {
+    document.getElementById("profAvatar").textContent = initials(profileUser.name);
+    document.getElementById("profName").textContent = profileUser.name;
+    const joined = new Date(profileUser.joinDate || Date.now());
+    const joinedLabel = joined.toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" });
+    document.getElementById("profMeta").textContent = `Level ${profileUser.level} · ${profileUser.badge || "Belum ada gelar"} · Bergabung ${joinedLabel}`;
+    document.getElementById("profFocus").textContent = `${profileUser.focusHours || 0}j 0m`;
+    document.getElementById("profStreak").textContent = `${profileUser.streak || 0} hari`;
+    document.getElementById("profBadgeCount").textContent = "0";
+
+    if ((profileUser.points || 0) > 0) {
+      const rank = DC.users.findIndex(u => u.isMe) + 1;
+      document.getElementById("profRank").textContent = `#${rank}`;
+    } else {
+      document.getElementById("profRank").textContent = "—";
+      document.getElementById("profRank").insertAdjacentHTML("afterend", '<p class="text-soft" style="font-size:.72rem;">Belum memiliki ranking</p>');
+    }
+  }
+
+  const badges = profileUser && (profileUser.points||0) === 0 ? [] : [
+    { icon:"ri-fire-fill", color:"#FF8A3D", bg:"#FFF3E6" },
+    { icon:"ri-medal-fill", color:"#8B6CF0", bg:"var(--lavender)" },
+    { icon:"ri-trophy-fill", color:"#FFC15E", bg:"#FFF8E6" },
+    { icon:"ri-heart-3-fill", color:"#FF6B81", bg:"var(--pink)" }
+  ];
+  const badgeRow = document.getElementById("badgeRow");
+  if (badges.length === 0) {
+    badgeRow.innerHTML = `<p class="text-soft" style="font-size:.82rem;">Belum ada badge. Selesaikan sesi fokus pertamamu untuk meraih badge pertama 🏅</p>`;
+  } else {
+    badges.forEach(b=>{
+      const el = document.createElement("div");
+      el.style.cssText = `width:56px;height:56px;border-radius:16px;background:${b.bg};display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:${b.color};`;
+      el.innerHTML = `<i class="${b.icon}"></i>`;
+      badgeRow.appendChild(el);
+    });
+  }
+
+  /* avatar image (if uploaded via Edit Profile) takes priority over initials */
+  function paintAvatar(el, user){
+    if (user && user.avatar) {
+      el.style.backgroundImage = `url(${user.avatar})`;
+      el.style.backgroundSize = "cover";
+      el.style.backgroundPosition = "center";
+      el.textContent = "";
+    } else if (user) {
+      el.style.backgroundImage = "";
+      el.textContent = initials(user.name);
+    }
+  }
+  if (profileUser) paintAvatar(document.getElementById("profAvatar"), profileUser);
+
+  /* ---------- Edit Profile ---------- */
+  document.getElementById("editProfileBtn").addEventListener("click", () => {
+    const u = DCSession.get() || {};
+    document.getElementById("editName").value = u.name || "";
+    document.getElementById("editUsername").value = u.username || "";
+    document.getElementById("editEmail").value = u.email || "";
+    paintAvatar(document.getElementById("editAvatarPreview"), u);
+    if (!u.avatar) document.getElementById("editAvatarPreview").textContent = initials(u.name || "Pengguna");
+    openModal("editProfileModal");
+  });
+  let pendingAvatar = null;
+  document.getElementById("editAvatarInput").addEventListener("change", function(){
+    const file = this.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      pendingAvatar = reader.result;
+      const prev = document.getElementById("editAvatarPreview");
+      prev.style.backgroundImage = `url(${pendingAvatar})`;
+      prev.style.backgroundSize = "cover";
+      prev.style.backgroundPosition = "center";
+      prev.textContent = "";
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById("saveProfileBtn").addEventListener("click", () => {
+    const u = DCSession.get();
+    if (!u) { closeModal("editProfileModal"); return; }
+    u.name = document.getElementById("editName").value.trim() || u.name;
+    u.username = document.getElementById("editUsername").value.trim() || u.username;
+    u.email = document.getElementById("editEmail").value.trim();
+    if (pendingAvatar) u.avatar = pendingAvatar;
+    DCSession.save(u);
+    document.getElementById("profName").textContent = u.name;
+    paintAvatar(document.getElementById("profAvatar"), u);
+    closeModal("editProfileModal");
+    showToast("Profil berhasil diperbarui.", `Nama tersimpan sebagai ${u.name}. Halaman lain akan ikut update saat dibuka.`, "success");
+  });
+
+  /* ---------- Riwayat Aktivitas ---------- */
+  document.getElementById("rowHistory").addEventListener("click", () => {
+    const log = JSON.parse(localStorage.getItem("dc-activityLog") || "[]");
+    const list = document.getElementById("historyList");
+    list.innerHTML = log.length === 0
+      ? `<p class="text-soft" style="font-size:.85rem;">Belum ada aktivitas.</p>`
+      : log.map(item => `<div class="flex justify-between items-center" style="padding:8px 0;border-bottom:1px solid var(--grey-100);">
+           <span style="font-size:.85rem;">${item.text}</span>
+           <span class="text-soft" style="font-size:.72rem;white-space:nowrap;margin-left:12px;">${timeAgo(item.time)}</span>
+         </div>`).join("");
+    openModal("historyModal");
+  });
+
+  /* ---------- Pengaturan Notifikasi ---------- */
+  const defaultNotif = { focus:true, rest:true, daily:false };
+  document.getElementById("rowNotif").addEventListener("click", () => {
+    const saved = JSON.parse(localStorage.getItem("dc-notif-settings") || JSON.stringify(defaultNotif));
+    document.querySelectorAll(".notif-toggle").forEach(t=>{
+      t.checked = !!saved[t.dataset.key];
+      t.nextElementSibling.style.background = t.checked ? "var(--purple-deep)" : "var(--grey-300)";
+    });
+    openModal("notifModal");
+  });
+  document.querySelectorAll(".notif-toggle").forEach(t=>{
+    t.addEventListener("change", function(){
+      this.nextElementSibling.style.background = this.checked ? "var(--purple-deep)" : "var(--grey-300)";
+      const saved = JSON.parse(localStorage.getItem("dc-notif-settings") || JSON.stringify(defaultNotif));
+      saved[this.dataset.key] = this.checked;
+      localStorage.setItem("dc-notif-settings", JSON.stringify(saved));
+      showToast("Notifikasi diperbarui.", "", "success");
+    });
+  });
+
+  /* ---------- Tema ---------- */
+  function themeLabel(name){ return name === "blue" ? "Pastel Blue" : name === "green" ? "Pastel Green" : "Pastel Purple"; }
+  document.getElementById("rowTheme").addEventListener("click", () => {
+    const current = localStorage.getItem("dc-theme-color") || "purple";
+    document.getElementById("themeCurrentLabel").textContent = themeLabel(current);
+    openModal("themeModal");
+  });
+  document.querySelectorAll(".theme-opt").forEach(btn=>{
+    btn.addEventListener("click", () => {
+      applyColorTheme(btn.dataset.theme, true);
+      document.getElementById("themeCurrentLabel").textContent = themeLabel(btn.dataset.theme);
+      document.getElementById("rowThemeLabel").textContent = `Tema — ${themeLabel(btn.dataset.theme)}`;
+      showToast("Tema diperbarui.", themeLabel(btn.dataset.theme), "success");
+    });
+  });
+  document.getElementById("rowThemeLabel").textContent = `Tema — ${themeLabel(localStorage.getItem("dc-theme-color") || "purple")}`;
+
+  /* ---------- Privasi & Keamanan ---------- */
+  document.getElementById("rowPrivacy").addEventListener("click", () => {
+    document.getElementById("privacyHome").style.display = "block";
+    document.getElementById("changePwForm").style.display = "none";
+    openModal("privacyModal");
+  });
+  document.getElementById("rowChangePw").addEventListener("click", () => {
+    document.getElementById("privacyHome").style.display = "none";
+    document.getElementById("changePwForm").style.display = "block";
+  });
+  document.getElementById("savePasswordBtn").addEventListener("click", () => {
+    const p1 = document.getElementById("newPassword").value;
+    const p2 = document.getElementById("confirmPassword").value;
+    if (!p1 || p1 !== p2) { showToast("Gagal menyimpan", "Password baru tidak cocok.", "warn"); return; }
+    closeModal("privacyModal");
+    showToast("Password diperbarui.", "", "success");
+  });
+  document.getElementById("rowLogout").addEventListener("click", () => {
+    DCSession.logout();
+    window.location.href = "login.html";
+  });
+  document.getElementById("rowWipe").addEventListener("click", () => {
+    if (confirm("Hapus semua data lokal MainBloom di perangkat ini? Tindakan ini tidak bisa dibatalkan.")) {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+  });
+</script>
+</body>
+</html>

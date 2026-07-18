@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar — MainBloom</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animation.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .auth-wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:24px; }
+  .auth-card{ width:100%; max-width:440px; padding:40px 36px; position:relative; z-index:1; }
+  .avatar-pick{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .avatar-pick .avatar-big{ width:84px;height:84px;font-size:1.6rem;position:relative; }
+  .avatar-pick .cam-btn{ position:absolute; bottom:-4px; right:-4px; width:30px; height:30px; border-radius:50%; background:var(--white); box-shadow:var(--shadow-sm); display:flex; align-items:center; justify-content:center; color:var(--purple-deep); }
+  .strength-bar{ display:flex; gap:5px; margin-top:8px; }
+  .strength-bar span{ height:5px; flex:1; border-radius:3px; background:var(--grey-100); transition:.3s; }
+  .auth-illustration-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center bottom; opacity:.95; pointer-events:none; z-index:0; }
+  @media (min-width:900px){
+    .auth-illustration-bg{ inset:auto; top:0; bottom:0; left:0; right:auto; width:auto; height:100%; object-fit:contain; object-position:bottom left; }
+  }
+</style>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="blob float-slow" style="width:340px;height:340px;background:url('assets/background/bg-blob-pink.png') center/cover;top:-60px;right:-100px;"></div>
+  <div class="blob float" style="width:280px;height:280px;background:var(--mint-deep);bottom:-70px;left:-70px;opacity:.4;"></div>
+  <img src="assets/illustration/register-illustration-cutout.png" alt="" class="auth-illustration-bg">
+
+  <div class="auth-card card glass reveal">
+    <div class="avatar-pick">
+      <div class="avatar avatar-big">
+        <span id="avatarInitials">GF</span>
+        <span class="cam-btn"><i class="ri-camera-fill"></i></span>
+      </div>
+      <strong>Buat Akun Baru</strong>
+      <p class="text-soft" style="font-size:.88rem;">Mulai perjalanan fokusmu sekarang!</p>
+    </div>
+
+    <form id="regForm" class="mt-24">
+      <div class="field">
+        <i class="ri-user-3-line field-icon"></i>
+        <input type="text" id="fullName" placeholder="Nama Lengkap" required>
+      </div>
+      <div class="field">
+        <i class="ri-at-line field-icon"></i>
+        <input type="text" id="username" placeholder="Username" required>
+      </div>
+      <div class="field">
+        <i class="ri-mail-line field-icon"></i>
+        <input type="email" placeholder="Email" required>
+      </div>
+      <div class="field">
+        <i class="ri-lock-2-line field-icon"></i>
+        <input type="password" id="regPass" placeholder="Password" required>
+        <i class="ri-eye-line toggle-eye" id="toggleRegPass"></i>
+      </div>
+      <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+      <p class="text-soft mt-8" id="strengthLabel" style="font-size:.78rem;">Kekuatan password</p>
+
+      <div class="field mt-16">
+        <i class="ri-lock-2-line field-icon"></i>
+        <input type="password" placeholder="Konfirmasi Password" required>
+      </div>
+      <label class="flex items-center gap-8 mt-8" style="font-size:.85rem;">
+        <input type="checkbox" required> Saya menyetujui <a href="#" style="color:var(--purple-deep);font-weight:600;">Syarat &amp; Ketentuan</a>
+      </label>
+      <button type="submit" class="btn btn-primary btn-block mt-24">Daftar</button>
+    </form>
+
+    <p class="text-soft mt-24" style="text-align:center;font-size:.9rem;">Sudah punya akun? <a href="login.html" style="color:var(--purple-deep);font-weight:700;">Masuk di sini</a></p>
+  </div>
+</div>
+
+<script src="js/seed.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.getElementById("toggleRegPass").addEventListener("click", function(){
+    const inp = document.getElementById("regPass");
+    const isPwd = inp.type === "password";
+    inp.type = isPwd ? "text" : "password";
+    this.className = isPwd ? "ri-eye-off-line toggle-eye" : "ri-eye-line toggle-eye";
+  });
+
+  document.getElementById("fullName").addEventListener("input", function(){
+    const val = this.value.trim();
+    document.getElementById("avatarInitials").textContent = val ? initials(val) : "GF";
+  });
+
+  const bars = document.querySelectorAll(".strength-bar span");
+  const colors = ["#FF6B81","#FFC15E","#7FB3FF","#6FDBA8"];
+  const labels = ["Lemah","Cukup","Baik","Kuat"];
+  document.getElementById("regPass").addEventListener("input", function(){
+    let score = 0;
+    if(this.value.length >= 6) score++;
+    if(/[A-Z]/.test(this.value)) score++;
+    if(/[0-9]/.test(this.value)) score++;
+    if(/[^A-Za-z0-9]/.test(this.value)) score++;
+    bars.forEach((b,i)=> b.style.background = i < score ? colors[score-1] : "var(--grey-100)");
+    document.getElementById("strengthLabel").textContent = score ? "Kekuatan: " + labels[score-1] : "Kekuatan password";
+  });
+
+  document.getElementById("regForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const btn = this.querySelector("button");
+    btn.innerHTML = '<span class="loader-ring" style="width:20px;height:20px;border-width:3px;"></span>';
+    DCSession.register({
+      name: document.getElementById("fullName").value.trim(),
+      username: document.getElementById("username").value.trim()
+    });
+    setTimeout(()=>{ window.location.href = "login.html?registered=1"; }, 900);
+  });
+</script>
+</body>
+</html>

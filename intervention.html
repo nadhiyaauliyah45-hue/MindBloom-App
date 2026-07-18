@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intervensi — MainBloom</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animation.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  body{ background:var(--grad-bg); }
+  .challenge-tabs{ display:flex; gap:8px; justify-content:center; margin:22px 0; flex-wrap:wrap; }
+  .challenge-tabs button{ padding:9px 16px; border-radius:var(--r-pill); font-size:.8rem; font-weight:700; background:var(--white); color:var(--ink-soft); }
+  .challenge-tabs button.active{ background:var(--grad-primary); color:#fff; }
+  .challenge-panel{ display:none; }
+  .challenge-panel.active{ display:block; }
+  #quizOptions button{ width:100%; text-align:left; padding:12px 16px; border-radius:var(--r-md); background:var(--white); border:1.5px solid var(--grey-300); margin-bottom:8px; font-weight:600; font-size:.88rem; }
+  #quizOptions button.correct{ border-color:var(--mint-deep); background:var(--mint); }
+  #quizOptions button.wrong{ border-color:#FF6B81; background:var(--pink); }
+</style>
+</head>
+<body class="page-enter">
+
+<a href="dashboard.html" class="btn btn-ghost btn-sm" style="position:fixed;top:20px;left:20px;z-index:5;"><i class="ri-arrow-left-line"></i> Kembali</a>
+
+<div class="intervention-screen">
+  <div class="intervention-card card glass reveal">
+    <span class="badge badge-pink"><i class="ri-error-warning-fill"></i> Waktumu hampir habis!</span>
+    <p class="mt-16 text-soft">Kamu sudah scrolling selama <strong style="color:var(--ink);">25 menit</strong> tanpa henti. Yuk, istirahat sejenak dan selesaikan tantangan berikut untuk membuka kembali.</p>
+
+    <div class="breath-ring">
+      <div class="breathe-circle" style="width:70px;height:70px;background:rgba(255,255,255,.4);border-radius:50%;"></div>
+      <strong style="position:absolute;color:#fff;font-size:2rem;" id="countdownDisplay">00:30</strong>
+    </div>
+
+    <div class="challenge-tabs">
+      <button class="active" data-target="breathPanel"><i class="ri-lungs-line"></i> Tarik Napas</button>
+      <button data-target="typePanel"><i class="ri-keyboard-line"></i> Ketik</button>
+      <button data-target="quizPanel"><i class="ri-brain-line"></i> Kuis Logika</button>
+    </div>
+
+    <div class="challenge-panel active" id="breathPanel">
+      <p style="font-weight:700;">Tarik napas dalam-dalam</p>
+      <p class="text-soft mt-8" style="font-size:.88rem;">Tarik napas dalam-dalam dan hembuskan secara perlahan mengikuti ritme lingkaran di atas.</p>
+      <button class="btn btn-primary btn-block mt-24" id="unlockBtn1"><i class="ri-lock-unlock-line"></i> Mulai</button>
+    </div>
+
+    <div class="challenge-panel" id="typePanel">
+      <p style="font-weight:700;">Ketik ulang kalimat berikut:</p>
+      <p class="card mt-8" style="background:var(--lavender);box-shadow:none;font-size:.86rem;font-style:italic;" id="typeTarget">Fokus hari ini adalah investasi untuk masa depanku.</p>
+      <input type="text" id="typeInput" placeholder="Ketik di sini..." style="width:100%;padding:13px 16px;border-radius:var(--r-md);border:1.5px solid var(--grey-300);margin-top:10px;">
+      <button class="btn btn-primary btn-block mt-16" id="unlockBtn2">Periksa &amp; Buka</button>
+    </div>
+
+    <div class="challenge-panel" id="quizPanel">
+      <p style="font-weight:700;">Jika 3x + 6 = 21, berapa nilai x?</p>
+      <div id="quizOptions" class="mt-16">
+        <button data-correct="false">x = 4</button>
+        <button data-correct="true">x = 5</button>
+        <button data-correct="false">x = 6</button>
+        <button data-correct="false">x = 7</button>
+      </div>
+    </div>
+
+    <p class="text-soft mt-16" style="font-size:.78rem;">Motivasi hari ini: <span id="motivationLine"></span></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="successModal">
+  <div class="modal" style="text-align:center;">
+    <i class="ri-checkbox-circle-fill" style="font-size:3rem;color:var(--mint-deep);"></i>
+    <h3 class="mt-16">Kerja bagus!</h3>
+    <p class="text-soft mt-8">Kamu berhasil menyelesaikan tantangan. Layar akan terbuka kembali.</p>
+    <a href="dashboard.html" class="btn btn-primary btn-block mt-24">Kembali ke Dashboard</a>
+  </div>
+</div>
+
+<script src="js/seed.js"></script>
+<script src="js/app.js"></script>
+<script src="js/intervention.js"></script>
+</body>
+</html>
